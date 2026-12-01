@@ -9,6 +9,7 @@
 #include <dt-bindings/usb/pd.h>
 
 #include "imx8mp.dtsi"
+#include "debix-model-a/debix-m7.dtsi"
 
 / {
 	model = "Polyhex Debix Model A i.MX8MPlus board";

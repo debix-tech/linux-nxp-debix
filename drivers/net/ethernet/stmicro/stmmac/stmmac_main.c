@@ -7599,16 +7599,22 @@ int stmmac_dvr_probe(struct device *device,
 	struct stmmac_priv *priv;
 	u32 rxq;
 	int i, ret = 0;
-
+	const char *eth_name;
 	ndev = devm_alloc_etherdev_mqs(device, sizeof(struct stmmac_priv),
 				       MTL_MAX_TX_QUEUES, MTL_MAX_RX_QUEUES);
 	if (!ndev)
 		return -ENOMEM;
-
+//John_gao set ethname in dts file
+	struct device_node *np = device->of_node; 	
+	ret = of_property_read_string(np, "debix,eth_name", &eth_name);
+	if(ret == 0){
+		dev_info(device, "Ethernet name: %s\n", eth_name);
+		strcpy(ndev->name, eth_name);
+	}else{
 	//add by polyhex
 	strcpy(ndev->name, "ens33");
 	//end add by polyhex
-	
+	}
 	SET_NETDEV_DEV(ndev, device);
 
 	priv = netdev_priv(ndev);

@@ -12,5 +12,6 @@ dtb-$(CONFIG_ARCH_MXC) += imx8mp-debix-core-TD070A.dtbo
 dtb-$(CONFIG_ARCH_MXC) += imx8mp-debix-core-TD080A.dtbo
 dtb-$(CONFIG_ARCH_MXC) += imx8mp-debix-core-TD080B.dtbo
 dtb-$(CONFIG_ARCH_MXC) += imx8mp-debix-core-TD101A.dtbo
+dtb-$(CONFIG_ARCH_MXC) += imx8mp-debix-rpmsg.dtbo
 
 
