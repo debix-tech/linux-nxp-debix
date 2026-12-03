@@ -517,7 +517,7 @@ static int es8316_pcm_hw_params(struct snd_pcm_substream *substream,
 	switch (params_format(params)) {
 	case SNDRV_PCM_FORMAT_S16_LE:
 		wordlen = ES8316_SERDATA2_LEN_16;
-		bclk_divider /= 16;
+		bclk_divider /= 8;
 		break;
 	case SNDRV_PCM_FORMAT_S20_3LE:
 		wordlen = ES8316_SERDATA2_LEN_20;
@@ -555,8 +555,7 @@ static int es8316_mute(struct snd_soc_dai *dai, int mute, int direction)
 	return 0;
 }
 
-#define ES8316_FORMATS (SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S20_3LE | \
-			SNDRV_PCM_FMTBIT_S24_LE | SNDRV_PCM_FMTBIT_S32_LE)
+#define ES8316_FORMATS (SNDRV_PCM_FMTBIT_S16_LE)
 
 static const struct snd_soc_dai_ops es8316_ops = {
 	.startup = es8316_pcm_startup,
